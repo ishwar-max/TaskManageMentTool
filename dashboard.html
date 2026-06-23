@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — Task Management Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">Task Management Tool</div>
+
+    <button class="nav-item active" data-view="overview">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+      Overview
+    </button>
+    <button class="nav-item" data-view="profile">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg>
+      My profile
+    </button>
+    <button class="nav-item" data-view="directory">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3"/><path d="M2.5 19c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="8.5" r="2.4"/><path d="M15.5 13.2c2.4.3 4.3 1.9 4.3 4.3"/></svg>
+      Team directory
+    </button>
+    <button class="nav-item" data-view="email">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
+      Send email
+    </button>
+
+    <div class="nav-spacer"></div>
+
+    <div class="nav-foot">
+      <button class="nav-item" id="logoutBtn">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1"/><path d="M9 12h11m0 0-3-3m3 3-3 3"/></svg>
+        Log out
+      </button>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        <span class="page-title" id="pageTitle">Overview</span>
+      </div>
+      <div class="topbar-right">
+        <div class="session-chip" id="sessionChip">
+          <span class="dot"></span>
+          <span class="label-text">session</span>
+          <span id="sessionTime">--:--</span>
+        </div>
+        <div class="user-pill">
+          <span class="avatar" id="userAvatar">?</span>
+          <span class="email" id="userEmail">—</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- OVERVIEW -->
+      <section class="view active" id="view-overview">
+        <div class="section-head">
+          <h2 id="greeting">Welcome back</h2>
+          <p>Here's the state of your session and a couple of quick jumps.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card stat-card">
+            <span class="label">Signed in as</span>
+            <span class="value" id="ovEmail" style="font-size:15px;word-break:break-all;">—</span>
+          </div>
+          <div class="card stat-card">
+            <span class="label">Token expires</span>
+            <span class="value" id="ovExpiry">—</span>
+          </div>
+          <div class="card stat-card">
+            <span class="label">My profile</span>
+            <span style="font-size:13.5px;color:var(--text-muted);">View or update your personal details.</span>
+            <a class="btn btn-ghost btn-sm" data-view="profile" style="margin-top:6px;">Open profile</a>
+          </div>
+          <div class="card stat-card">
+            <span class="label">Notifications</span>
+            <span style="font-size:13.5px;color:var(--text-muted);">Send a one-off email through the notification service.</span>
+            <a class="btn btn-ghost btn-sm" data-view="email" style="margin-top:6px;">Send email</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MY PROFILE -->
+      <section class="view" id="view-profile">
+        <div class="section-head">
+          <h2>My profile</h2>
+          <p>Saved against your official email — that's how the API looks you up.</p>
+        </div>
+
+        <div class="alert alert-error" id="profileError"></div>
+        <div class="alert alert-success" id="profileSuccess"></div>
+
+        <div class="card" id="profileCard">
+          <form id="profileForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="pUserName">Full name</label>
+                <input type="text" id="pUserName" required>
+              </div>
+              <div class="field">
+                <label for="pOfficialEmail">Official email</label>
+                <input type="email" id="pOfficialEmail" required disabled>
+              </div>
+              <div class="field">
+                <label for="pPersonalEmail">Personal email</label>
+                <input type="email" id="pPersonalEmail" required>
+              </div>
+              <div class="field">
+                <label for="pDepartment">Department</label>
+                <input type="text" id="pDepartment" placeholder="Engineering">
+              </div>
+              <div class="field">
+                <label for="pDesignation">Designation</label>
+                <input type="text" id="pDesignation" placeholder="Software Engineer">
+              </div>
+              <div class="field">
+                <label for="pOrganization">Organization</label>
+                <input type="text" id="pOrganization" placeholder="Acme Inc.">
+              </div>
+              <div class="field full">
+                <label>Active</label>
+                <label class="toggle">
+                  <input type="checkbox" id="pActive">
+                  <span class="track"></span>
+                  <span style="font-size:13.5px;color:var(--text-muted);">Account is active</span>
+                </label>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" id="profileSaveBtn" style="max-width:200px;">Save changes</button>
+          </form>
+        </div>
+
+        <div class="empty" id="profileEmpty" style="display:none;">
+          <h3>No profile on file yet</h3>
+          <p>The API only updates an existing profile row — ask an admin to create one for your email, then it'll show up here.</p>
+        </div>
+      </section>
+
+      <!-- TEAM DIRECTORY -->
+      <section class="view" id="view-directory">
+        <div class="section-head">
+          <h2>Team directory</h2>
+          <p>Every profile the API knows about.</p>
+        </div>
+
+        <div class="alert alert-error" id="directoryError"></div>
+
+        <div class="card" style="padding:0;">
+          <div class="table-wrap">
+            <table id="directoryTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Official email</th>
+                  <th>Department</th>
+                  <th>Designation</th>
+                  <th>Organization</th>
+                  <th>Active</th>
+                </tr>
+              </thead>
+              <tbody id="directoryBody"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="directoryEmpty" style="display:none;">
+            <h3>No profiles yet</h3>
+            <p>Once profiles exist, they'll be listed here.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEND EMAIL -->
+      <section class="view" id="view-email">
+        <div class="section-head">
+          <h2>Send email</h2>
+          <p>Goes through the notification service — useful for testing the mail setup.</p>
+        </div>
+
+        <div class="alert alert-error" id="emailError"></div>
+        <div class="alert alert-success" id="emailSuccess"></div>
+
+        <div class="card" style="max-width:560px;">
+          <form id="emailForm">
+            <div class="field">
+              <label for="eTo">Recipient email</label>
+              <input type="email" id="eTo" required placeholder="someone@company.com">
+            </div>
+            <div class="field">
+              <label for="eSubject">Subject</label>
+              <input type="text" id="eSubject" required placeholder="Quick update">
+            </div>
+            <div class="field">
+              <label for="eBody">Message</label>
+              <input type="text" id="eBody" required placeholder="Write what you want to send">
+            </div>
+            <button type="submit" class="btn btn-primary" id="emailSendBtn" style="max-width:200px;">Send email</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

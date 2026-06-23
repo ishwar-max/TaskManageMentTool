@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task Management Tool — Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="auth-shell">
+
+  <aside class="auth-brand">
+    <div>
+      <div class="mark">Task Management Tool</div>
+      <h1>Issues move&nbsp;faster<br>when access is clear.</h1>
+      <p class="tagline">Every account gets one of four roles. Permissions come straight from the API, not a guess.</p>
+
+      <button class="mobile-legend-toggle" id="legendToggle" type="button">Show role permissions ▾</button>
+
+      <div class="role-legend" id="roleLegend">
+        <div class="legend-title">Access levels</div>
+
+        <div class="role-row">
+          <span class="role-dot" style="background:var(--role-admin)"></span>
+          <div>
+            <div class="role-name" style="color:var(--role-admin)">ADMIN</div>
+            <div class="role-desc">Full control — view, create, edit, delete issues, manage comments and users.</div>
+          </div>
+        </div>
+
+        <div class="role-row">
+          <span class="role-dot" style="background:var(--role-manager)"></span>
+          <div>
+            <div class="role-name" style="color:var(--role-manager)">MANAGER</div>
+            <div class="role-desc">Plans the work — view, create and edit issues, add comments.</div>
+          </div>
+        </div>
+
+        <div class="role-row">
+          <span class="role-dot" style="background:var(--role-developer)"></span>
+          <div>
+            <div class="role-name" style="color:var(--role-developer)">DEVELOPER</div>
+            <div class="role-desc">Builds the work — view and edit issues, add comments.</div>
+          </div>
+        </div>
+
+        <div class="role-row">
+          <span class="role-dot" style="background:var(--role-tester)"></span>
+          <div>
+            <div class="role-name" style="color:var(--role-tester)">TESTER</div>
+            <div class="role-desc">Verifies the work — view issues, add comments.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-foot">Secured with JWT — sessions expire automatically after 12 hours.</div>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+
+      <div class="auth-tabs">
+        <button type="button" class="active" data-tab="login">Log in</button>
+        <button type="button" data-tab="register">Create account</button>
+      </div>
+
+      <div id="flashAlert" class="alert alert-success"></div>
+
+      <!-- LOGIN -->
+      <section class="auth-panel active" id="panel-login">
+        <h2>Welcome back</h2>
+        <span class="sub">Log in with your official email.</span>
+
+        <div class="alert alert-error" id="loginError"></div>
+
+        <form id="loginForm">
+          <div class="field">
+            <label for="loginEmail">Official email</label>
+            <input type="email" id="loginEmail" required autocomplete="username" placeholder="you@company.com">
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn btn-primary" id="loginBtn">Log in</button>
+        </form>
+
+        <div class="auth-links">
+          <button type="button" data-tab="forgot">Forgot password?</button>
+          <button type="button" data-tab="register">Need an account?</button>
+        </div>
+      </section>
+
+      <!-- REGISTER -->
+      <section class="auth-panel" id="panel-register">
+        <h2>Create your account</h2>
+        <span class="sub">Pick the role that matches what you'll be doing.</span>
+
+        <div class="alert alert-error" id="registerError"></div>
+
+        <form id="registerForm">
+          <div class="field">
+            <label for="regName">Full name</label>
+            <input type="text" id="regName" required autocomplete="name" placeholder="Jordan Lee">
+          </div>
+          <div class="field">
+            <label for="regEmail">Official email</label>
+            <input type="email" id="regEmail" required autocomplete="username" placeholder="you@company.com">
+          </div>
+          <div class="field">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" required autocomplete="new-password" placeholder="At least 8 characters">
+          </div>
+          <div class="field">
+            <label for="regRole">Role</label>
+            <select id="regRole" required>
+              <option value="ADMIN">🔴 Admin</option>
+              <option value="MANAGER">🟣 Manager</option>
+              <option value="DEVELOPER" selected>🟢 Developer</option>
+              <option value="TESTER">🟡 Tester</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" id="registerBtn">Create account</button>
+        </form>
+
+        <div class="auth-links">
+          <span></span>
+          <button type="button" data-tab="login">Already have an account?</button>
+        </div>
+      </section>
+
+      <!-- FORGOT PASSWORD -->
+      <section class="auth-panel" id="panel-forgot">
+        <h2>Reset your password</h2>
+        <span class="sub">We'll email a reset link to this address.</span>
+
+        <div class="alert alert-error" id="forgotError"></div>
+        <div class="alert alert-success" id="forgotSuccess"></div>
+
+        <form id="forgotForm">
+          <div class="field">
+            <label for="forgotEmail">Official email</label>
+            <input type="email" id="forgotEmail" required autocomplete="username" placeholder="you@company.com">
+          </div>
+          <button type="submit" class="btn btn-primary" id="forgotBtn">Send reset link</button>
+        </form>
+
+        <div class="auth-links">
+          <button type="button" data-tab="login">Back to log in</button>
+          <span></span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
